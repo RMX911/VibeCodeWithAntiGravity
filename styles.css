@@ -1,0 +1,316 @@
+:root {
+    /* Color Palette */
+    --bg-gradient: linear-gradient(135deg, #FFB7B2, #E2F0CB); 
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    --text-main: #2C3E50;
+    --text-muted: #7F8C8D;
+    
+    --accent: #FF9AA2;
+    --accent-hover: #ff858f;
+    --btn-text: #ffffff;
+    
+    --mode-bg: rgba(255, 255, 255, 0.5);
+    --mode-active: #ffffff;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    padding: 20px;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Container */
+.app-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: var(--glass-shadow);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+/* Header */
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.header i {
+    color: var(--accent);
+}
+
+/* Mode Selector */
+.mode-selector {
+    display: flex;
+    background: var(--mode-bg);
+    border-radius: 20px;
+    padding: 5px;
+    margin-bottom: 40px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.mode-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.mode-btn:hover {
+    color: var(--text-main);
+}
+
+.mode-btn.active {
+    background: var(--mode-active);
+    color: var(--text-main);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Timer Display */
+.timer-display {
+    margin-bottom: 40px;
+    position: relative;
+}
+
+#time {
+    font-size: 6rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: var(--text-main);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.control-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.primary {
+    background: var(--accent);
+    color: var(--btn-text);
+    box-shadow: 0 8px 15px rgba(255, 154, 162, 0.4);
+}
+
+.primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 10px 20px rgba(255, 154, 162, 0.5);
+    transform: translateY(-2px);
+}
+
+.outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.outline:hover {
+    background: rgba(255, 154, 162, 0.1);
+    transform: translateY(-2px);
+}
+
+.icon-only {
+    padding: 15px;
+    border-radius: 50%;
+    background: var(--mode-bg);
+    color: var(--text-muted);
+}
+
+.icon-only:hover {
+    background: var(--mode-active);
+    color: var(--text-main);
+    transform: rotate(15deg) scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Tasks Section */
+.tasks-section {
+    text-align: left;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tasks-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.pomodoro-count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.task-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--mode-bg);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+#task-input:focus {
+    background: var(--mode-active);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+#add-task-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#add-task-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.task-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+.task-list::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--mode-bg);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.task-item button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.task-item button:hover {
+    color: #e74c3c;
+    transform: scale(1.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 30px 20px;
+    }
+    #time {
+        font-size: 5rem;
+    }
+}
